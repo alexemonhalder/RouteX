@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Delivery Route Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>🛵 Food Delivery Route Finder</h1>
+      <p>Shortest path using Dijkstra's Algorithm</p>
+    </header>
+
+    <!-- Add Location -->
+    <section class="card">
+      <h2>Add Location</h2>
+      <div class="row">
+        <input type="text" id="node-input" placeholder="e.g. Central Market" />
+        <button onclick="addNode()">Add</button>
+      </div>
+    </section>
+
+    <!-- Add Road -->
+    <section class="card">
+      <h2>Add Road</h2>
+      <div class="row">
+        <select id="from-sel"><option value="">From</option></select>
+        <select id="to-sel"><option value="">To</option></select>
+        <input type="number" id="weight-input" placeholder="km" min="1" />
+        <button onclick="addEdge()">Add Road</button>
+      </div>
+    </section>
+
+    <!-- Find Route -->
+    <section class="card">
+      <h2>Find Shortest Route</h2>
+      <div class="row">
+        <select id="start-sel"><option value="">🍽️ Restaurant</option></select>
+        <select id="end-sel"><option value="">🏠 Destination</option></select>
+        <button class="primary" onclick="findRoute()">Find Route</button>
+      </div>
+      <button class="secondary" onclick="loadSample()">Load Sample Map</button>
+      <button class="danger" onclick="clearAll()">Clear All</button>
+    </section>
+
+    <!-- Result -->
+    <section class="card" id="result-section" style="display:none">
+      <h2>Result</h2>
+      <div id="result-box"></div>
+    </section>
+
+    <!-- Roads List -->
+    <section class="card" id="roads-section" style="display:none">
+      <h2>Roads Added</h2>
+      <div id="roads-list"></div>
+    </section>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="dijkstra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
